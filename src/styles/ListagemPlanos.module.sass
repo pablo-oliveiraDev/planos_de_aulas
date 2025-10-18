@@ -1,0 +1,71 @@
+// styles/ListagemPlanos.module.sass
+
+$primary-color: #0070f3
+$border-color: #ccc
+
+.container
+    padding: 20px
+    max-width: 800px
+    margin: 20px auto
+    font-family: Arial, sans-serif
+
+.header
+    color: $primary-color
+    border-bottom: 2px solid #f0f0f0
+    padding-bottom: 10px
+
+.linkBack
+    display: inline-block
+    margin-bottom: 20px
+    text-decoration: none
+    color: $primary-color
+
+    &:hover
+        text-decoration: underline
+
+.planoItem
+    border: 1px solid $border-color
+    padding: 15px
+    margin: 15px 0
+    border-radius: 8px
+    transition: box-shadow 0.3s
+    background-color: white
+
+    &:hover
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1)
+
+    h3
+        margin-top: 0
+        color: #333
+
+    p
+        margin: 5px 0
+        font-size: 14px
+        color: #555
+
+    strong
+        font-weight: 600
+
+.detailsContainer
+    margin-top: 10px
+
+    summary
+        cursor: pointer
+        font-weight: bold
+        color: $primary-color
+        margin-bottom: 5px
+
+    pre
+        background-color: #f0f8ff
+        padding: 10px
+        border-radius: 4px
+        white-space: pre-wrap
+        font-size: 12px
+        overflow-x: auto
+
+.emptyState
+    padding: 30px
+    text-align: center
+    border: 1px dashed #ccc
+    margin-top: 20px
+    border-radius: 8px
