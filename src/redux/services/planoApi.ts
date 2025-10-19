@@ -1,13 +1,13 @@
 // src/redux/services/planoApi.ts
 
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { LessonPlanInput, GeneratedLessonPlan, PlanoDTO } from '@/types/planoTypes';
+import { LessonPlanInput, GeneratedLessonPlan, PlanoDTO } from '@/types/lesson-plan.types';
 
 // Use a variável de ambiente para a URL da API
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5080/api'; 
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5080/api/planos'; 
 
 export const planoApi = createApi({
-  reducerPath: 'planoApi', // Nome do slice no store
+  reducerPath: 'planosApi', // Nome do slice no store
   baseQuery: fetchBaseQuery({ baseUrl: API_BASE_URL }),
   tagTypes: ['Planos'], // Tag para caching e invalidação (semelhante ao SWR)
 
@@ -16,7 +16,7 @@ export const planoApi = createApi({
     // 1. GET: Listar Planos por Usuário (Query)
     // Consome: GET /api/planos?userId=[ID_DO_USUARIO]
     getPlanosByUserId: builder.query<PlanoDTO[], string>({
-      query: (userId) => `/planos?userId=${userId}`,
+      query: (user_id) => `/planos/${user_id}`,
       providesTags: [{ type: 'Planos', id: 'LIST' }],
     }),
 

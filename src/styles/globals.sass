@@ -1,0 +1,82 @@
+// ===================================
+// VARIÁVEIS GLOBAIS
+// ===================================
+  @use "sass:color"
+$color-primary: #0070f3 // Azul Next.js/Link
+$color-secondary: #ff4081 // Exemplo de cor de destaque
+$color-background: #f4f7f9 // Fundo suave
+$color-text: #333333 // Texto principal
+$color-light-gray: #e0e0e0 // Linhas e bordas
+$font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif
+
+// ===================================
+// RESET BÁSICO (Normalization)
+// ===================================
+
+*
+  box-sizing: border-box
+  margin: 0
+  padding: 0
+
+html
+  font-size: 16px
+  line-height: 1.5
+
+body
+  background-color: $color-background
+  color: $color-text
+  font-family: $font-family
+  -webkit-font-smoothing: antialiased
+  min-height: 100vh // Garante que o fundo cubra toda a tela
+
+// ===================================
+// ESTILOS DE TIPOGRAFIA BASE
+// ===================================
+
+h1, h2, h3, h4, h5, h6
+  font-weight: 600
+  color: $color-text
+
+h1
+  font-size: 2.5rem
+
+  h2
+    font-size: 2rem
+
+// ===================================
+// ESTILOS DE ELEMENTOS COMUNS
+// ===================================
+
+a
+  color: $color-primary
+  text-decoration: none
+  cursor: pointer
+  transition: color 0.2s
+
+  &:hover
+    
+    text-decoration: underline
+
+button
+  font-family: $font-family
+  cursor: pointer
+  border: none
+  transition: opacity 0.2s
+
+// Estilo básico para formulários (inputs/selects)
+input, select, textarea
+  font-family: $font-family
+  border: 1px solid $color-light-gray
+  padding: 10px
+  border-radius: 4px
+  &:focus
+    border-color: $color-primary
+    outline: none
+    box-shadow: 0 0 0 2px rgba($color-primary, 0.2)
+
+// ===================================
+// UTILS (Opcional, mas útil)
+// ===================================
+
+.text-center
+  text-align: center

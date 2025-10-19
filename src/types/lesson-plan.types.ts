@@ -5,9 +5,10 @@ export interface LessonPlanInput {
     nivel_ensino: string;
     componente: string;
     tema: string;
-    userId: string;
-    duracao?: string;
-    recursos?: string;
+    duracao: string;
+    recursos: string;
+    user_id: string ;
+
 }
 
 // Tipos de Output que a IA gera (GeneratedLessonPlan)
@@ -27,7 +28,7 @@ export interface GeneratedLessonPlan {
 // Tipo de DTO para a listagem (GET /api/planos)
 // Inclui dados do DB + o conteúdo gerado
 export interface PlanoDTO {
-    id: number;
+    id: string;
     user_id: string;
     tema: string;
     nivel: string;
@@ -35,3 +36,5 @@ export interface PlanoDTO {
     data_criacao: string; // Ou 'data'
     plano_resumo: GeneratedLessonPlan;
 }
+
+// Tipos de Input para o POST (Controller/Service)
