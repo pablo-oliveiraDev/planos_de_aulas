@@ -4,13 +4,19 @@
 import React, { useEffect, useState } from 'react';
 import { useGenerateAndSavePlanMutation } from '@/redux/services/planoApi';
 import { LessonPlanInput } from '@/types/lesson-plan.types';
+import { logout } from '@/redux/slices/authSlice';
 import { useAppSelector } from '@/redux/store';
 import Link from 'next/link';
 import styles from '@/styles/GeracaoPlano.module.sass'; 
+import { useRouter } from 'next/navigation';
+import { useDispatch } from 'react-redux';
 
 
 
 const GeracaoPlanoPage: React.FC = () => {
+ 
+    const router = useRouter();
+    const dispatch = useDispatch();
    
    const [currentUserId, setCurrentUserId] = useState<string >('');
    useEffect(() => {
@@ -49,9 +55,26 @@ const GeracaoPlanoPage: React.FC = () => {
     }
   };
 
+  const handleLogout =  (e: React.FormEvent) => {
+     e.preventDefault();
+     localStorage.removeItem('authToken');     
+     location.reload();
+    };
+
   return (
-    <div className={styles.container}>
-      <h1 className={styles.header}>🤖 Gerador de Planos de Aula (Gemini API)</h1>
+    <div className={styles.container}
+    suppressHydrationWarning={true}>
+      
+
+      <div className={styles.headerContainer}> {/* Usado para organizar o topo (Header + Botão) */}
+            <h1 className={styles.header}>🤖 Gerador de Planos de Aula (Gemini API)</h1>
+            <button 
+                onClick={handleLogout} 
+                className={styles.logoutButton} // <-- Estilização nova (você precisará criar essa classe no seu SASS)
+            >
+                Logout
+            </button>
+        </div>
       <Link href="/planos" className={styles.link}>
         → Ver Planos Salvos
       </Link>
